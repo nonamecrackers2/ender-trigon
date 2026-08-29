@@ -26,6 +26,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -40,6 +41,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import nonamecrackers2.endertrigon.EnderTrigonMod;
 import nonamecrackers2.endertrigon.common.entity.BabyEnderDragon;
 import nonamecrackers2.endertrigon.common.init.EnderTrigonBlockEntityTypes;
 import nonamecrackers2.endertrigon.common.init.EnderTrigonEntityTypes;
@@ -47,6 +49,8 @@ import nonamecrackers2.endertrigon.common.init.EnderTrigonSoundEvents;
 
 public class BabyDragonEggBlockEntity extends BlockEntity
 {
+	private static final ResourceLocation TAMED_HEALTH_MODIFIER = EnderTrigonMod.id("tamed_health_modifier");
+
 	private int timeTillSpawn;
 	private @Nullable UUID hatcher;
 	
@@ -72,7 +76,7 @@ public class BabyDragonEggBlockEntity extends BlockEntity
 						dragon.setOwnerUUID(entity.hatcher);
 						if (((ServerLevel)level).getEntity(entity.hatcher) instanceof ServerPlayer player)
 							CriteriaTriggers.TAME_ANIMAL.trigger(player, dragon);
-						dragon.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier("Tamed health modifier", 16.0D, AttributeModifier.Operation.ADD_VALUE));
+						dragon.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(TAMED_HEALTH_MODIFIER, 16.0D, AttributeModifier.Operation.ADD_VALUE));
 					}
 					serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, 10, 0.5F, 0.5F, 0.5F, 0.05D);
 					level.playSound(null, pos, EnderTrigonSoundEvents.BABY_DRAGON_EGG_BREAKS.get(), SoundSource.BLOCKS, 5.0F, 1.0F);

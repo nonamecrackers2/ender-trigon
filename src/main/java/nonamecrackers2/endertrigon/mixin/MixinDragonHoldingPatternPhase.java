@@ -67,7 +67,7 @@ public abstract class MixinDragonHoldingPatternPhase extends AbstractDragonPhase
 				double zDelta = player.getZ() - z;
 				if (!this.dragon.isSilent())
 					this.dragon.level().levelEvent((Player)null, 1017, this.dragon.blockPosition(), 0);
-				DragonFireball fireball = new DragonFireball(this.dragon.level(), this.dragon, xDelta, yDelta, zDelta);
+				DragonFireball fireball = new DragonFireball(this.dragon.level(), this.dragon, new Vec3(xDelta, yDelta, zDelta));
 				fireball.moveTo(x, y, z, 0.0F, 0.0F);
 				this.dragon.level().addFreshEntity(fireball);
 				this.findNewTarget();

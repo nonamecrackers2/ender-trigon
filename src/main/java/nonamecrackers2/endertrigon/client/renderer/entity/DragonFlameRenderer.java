@@ -70,9 +70,9 @@ public class DragonFlameRenderer extends EntityRenderer<DragonFlame>
 	
 	private static void render(VertexConsumer consumer, PoseStack stack, int i)
 	{
-		consumer.vertex(stack.last().pose(), -0.5F, -0.25F, 0.0F).color(1.0F, 1.0F, 1.0F, 1.0F).uv(0.0F, 1.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(i).normal(stack.last(), 0.0F, 1.0F, 0.0F).endVertex();
-		consumer.vertex(stack.last().pose(), 0.5F, -0.25F, 0.0F).color(1.0F, 1.0F, 1.0F, 1.0F).uv(1.0F, 1.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(i).normal(stack.last(), 0.0F, 1.0F, 0.0F).endVertex();
-		consumer.vertex(stack.last().pose(), 0.5F, 0.75F, 0.0F).color(1.0F, 1.0F, 1.0F, 1.0F).uv(1.0F, 0.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(i).normal(stack.last(), 0.0F, 1.0F, 0.0F).endVertex();
-		consumer.vertex(stack.last().pose(), -0.5F, 0.75F, 0.0F).color(1.0F, 1.0F, 1.0F, 1.0F).uv(0.0F, 0.0F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(i).normal(stack.last(), 0.0F, 1.0F, 0.0F).endVertex();
+		consumer.addVertex(stack.last().pose(), -0.5F, -0.25F, 0.0F).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(0.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(i).setNormal(stack.last(), 0.0F, 1.0F, 0.0F);
+		consumer.addVertex(stack.last().pose(), 0.5F, -0.25F, 0.0F).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(i).setNormal(stack.last(), 0.0F, 1.0F, 0.0F);
+		consumer.addVertex(stack.last().pose(), 0.5F, 0.75F, 0.0F).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(1.0F, 0.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(i).setNormal(stack.last(), 0.0F, 1.0F, 0.0F);
+		consumer.addVertex(stack.last().pose(), -0.5F, 0.75F, 0.0F).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(0.0F, 0.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(i).setNormal(stack.last(), 0.0F, 1.0F, 0.0F);
 	}
 }
