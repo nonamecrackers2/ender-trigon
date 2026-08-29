@@ -546,9 +546,9 @@ public class BabyEnderDragon extends ShoulderRidingEntity implements NeutralMob,
 	}
 	
 	@Override
-	public boolean canBeLeashed(Player player)
+	public boolean canBeLeashed()
 	{
-		return !this.isAngry() && super.canBeLeashed(player);
+		return !this.isAngry();
 	}
 	
 	@Override

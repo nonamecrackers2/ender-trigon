@@ -333,8 +333,8 @@ public class BabyEnderDragonModel extends EntityModel<BabyEnderDragon>
 	}
 
 	@Override
-	public void renderToBuffer(PoseStack stack, VertexConsumer consumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
+	public void renderToBuffer(PoseStack stack, VertexConsumer consumer, int packedLight, int packedOverlay, int color)
 	{
-		this.body.render(stack, consumer, packedLight, packedOverlay);
+		this.body.render(stack, consumer, packedLight, packedOverlay, color);
 	}
 }

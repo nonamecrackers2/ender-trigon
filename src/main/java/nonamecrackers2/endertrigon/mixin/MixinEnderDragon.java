@@ -28,6 +28,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,6 +37,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.boss.EnderDragonPart;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -86,15 +89,18 @@ public abstract class MixinEnderDragon extends Mob implements EnderDragonExtensi
 			{
 				if (!NON_KNOCKBACKABLE.test(entity) && !this.getSelf().getPassengers().contains(entity))
 				{
-					entity.hurt(this.damageSources().mobAttack(this), 10.0F);
-					this.doEnchantDamageEffects(this, entity);
+					DamageSource damageSource = this.damageSources().mobAttack(this);
+					entity.hurt(damageSource, 10.0F);
+					if (this.level() instanceof ServerLevel serverLevel) {
+						EnchantmentHelper.doPostAttackEffects(serverLevel, entity, damageSource);
+					}
 				}
 			}
 		}
 	}
 	
 	@Overwrite
-	private void knockBack(List<Entity> entities)
+	private void knockBack(ServerLevel serverLevel, List<Entity> entities)
 	{
 		EnderDragon self = this.getSelf();
 		double d0 = (this.getBody().getBoundingBox().minX + this.getBody().getBoundingBox().maxX) / 2.0D;
@@ -110,8 +116,9 @@ public abstract class MixinEnderDragon extends Mob implements EnderDragonExtensi
 				entity.push(d2 / d4 * 4.0D, (double) 0.2F, d3 / d4 * 4.0D);
 				if (!self.getPhaseManager().getCurrentPhase().isSitting() && living.getLastHurtByMobTimestamp() < entity.tickCount - 2)
 				{
-					entity.hurt(this.damageSources().mobAttack(this), 5.0F);
-					this.doEnchantDamageEffects(this, entity);
+					DamageSource damageSource = this.damageSources().mobAttack(this);
+					entity.hurt(damageSource, 5.0F);
+					EnchantmentHelper.doPostAttackEffects(serverLevel, entity, damageSource);
 				}
 			}
 		}

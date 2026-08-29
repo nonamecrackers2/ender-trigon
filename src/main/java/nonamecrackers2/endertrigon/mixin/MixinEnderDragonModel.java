@@ -46,9 +46,9 @@ public abstract class MixinEnderDragonModel
 	}
 
 	@Inject(method = "renderToBuffer", at = @At("TAIL"))
-	public void renderToBufferTail(PoseStack stack, VertexConsumer consumer, int packedLight, int overlayTexture, float r, float g, float b, float a, CallbackInfo ci)
+	public void renderToBufferTail(PoseStack stack, VertexConsumer consumer, int packedLight, int overlayTexture, int color, CallbackInfo ci)
 	{
-		DragonRendererAdditions.renderExtra(stack, consumer, packedLight, overlayTexture, r, g, b, a, this.getEntity(), this.getPartialTicks(), this.heads, this.jaws, this.necks);
+		DragonRendererAdditions.renderExtra(stack, consumer, packedLight, overlayTexture, color, this.getEntity(), this.getPartialTicks(), this.heads, this.jaws, this.necks);
 	}
 
 	@Accessor

@@ -3,7 +3,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.gradle.userdev' version '7.0.133'
+    id 'net.neoforged.gradle.userdev' version '7.1.38'
 }
 
 version = mod_version
@@ -14,7 +14,7 @@ repositories {
     
     maven {
 	    name "nonamecrackers2Maven"
-	    url "https://maven.nonamecrackers2.dev/snapshots"
+	    url "https://maven.nonamecrackers2.dev/releases"
 	}
 }
 
